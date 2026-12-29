@@ -99,7 +99,8 @@
     .partner-logo-container {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 2px;
     }
     .partner-logo-large {
@@ -108,6 +109,17 @@
       max-width: 190px;
       object-fit: contain;
       display: block;
+    }
+    .partner-badge {
+      background: #e2e8f0;
+      color: var(--dark-blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
     }
 
     .lang-switcher-vertical { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
@@ -241,8 +253,10 @@
     }
     .section-title svg { width: 18px; height: 18px; fill: var(--dark-blue); }
 
-    .info-grid { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #1e293b; font-weight: 600; line-height: 1.5; margin-bottom: 14px; }
+    .info-grid { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #1e293b; font-weight: 600; line-height: 1.55; margin-bottom: 14px; }
     .address-highlight { color: var(--dark-blue); font-weight: 700; margin-top: 2px; }
+    .email-highlight { display: inline-flex; align-items: center; gap: 6px; color: var(--dark-blue); font-weight: 700; text-decoration: none; font-size: 13px; }
+    .email-highlight:hover { color: var(--electric-blue); text-decoration: underline; }
 
     .station-photo-banner {
       width: 100%;
@@ -441,7 +455,7 @@
       .action-card:hover, .action-card-composite:hover {
         transform: translateY(-2px);
       }
-      /* Prüfleistungen 2 Kolonlu Blok */
+      /* Prüfleistungen 2 Kolonlu Blok + Tek Kalan Son Madde Tam Genişlik */
       .services-section {
         margin-top: 24px;
       }
@@ -449,6 +463,9 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 12px;
+      }
+      .services-list li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
       }
     }
   </style>
@@ -477,6 +494,7 @@
         <div class="station-city">Duisburg-Hochfeld</div>
         <div class="partner-logo-container">
           <img src="Logo%20TAM%20Turgut%20Akdemir.png" alt="Kfz-Ingenieurbüro TAM Logo" class="partner-logo-large">
+          <span class="partner-badge">TÜV NORD-Partner</span>
         </div>
       </div>
 
@@ -574,10 +592,16 @@
             <div class="info-grid">
               <div>
                 <strong data-i18n="daysLabel">Mo. – Fr.:</strong> 10:30 – 17:00 <span data-i18n="uhrLabel">Uhr</span><br>
-                <strong data-i18n="fridayLabel">Freitag:</strong> 12:30 – 14:30 <span data-i18n="uhrLabel">Uhr</span> <span data-i18n="pauseLabel">Mittagspause</span>
+                <strong data-i18n="fridayPauseLabel">Mittagspause (Fr.):</strong> 12:30 – 14:30 <span data-i18n="uhrLabel">Uhr</span><br>
+                <strong data-i18n="saturdayLabel">Sa.:</strong> <span data-i18n="closedLabel">geschlossen</span>
               </div>
               <div class="address-highlight">
                 📍 Karl-Jarres-Str. 92, 47053 Duisburg
+              </div>
+              <div>
+                <a href="mailto:info@pruefstelle-duisburg.de" class="email-highlight">
+                  ✉️ info@pruefstelle-duisburg.de
+                </a>
               </div>
             </div>
 
@@ -775,9 +799,10 @@
         btnWaSub: "Fragen unkompliziert per Chat stellen",
         hoursTitle: "Öffnungszeiten & Standort",
         daysLabel: "Mo. – Fr.:",
-        fridayLabel: "Freitag:",
+        fridayPauseLabel: "Mittagspause (Fr.):",
+        saturdayLabel: "Sa.:",
+        closedLabel: "geschlossen",
         uhrLabel: "Uhr",
-        pauseLabel: "Mittagspause",
         servicesTitle: "Unsere Prüfleistungen",
         srv1Head: "HU / AU für Pkw, Motorrad & Anhänger",
         srv1Desc: "Gesetzlich vorgeschriebene Haupt- und Abgasuntersuchung.",
@@ -808,9 +833,10 @@
         btnWaSub: "Sorularınızı kolayca mesajla iletin",
         hoursTitle: "Çalışma Saatleri ve Adres",
         daysLabel: "Pzt. – Cum.:",
-        fridayLabel: "Cuma:",
+        fridayPauseLabel: "Öğle Molası (Cuma):",
+        saturdayLabel: "Cmt.:",
+        closedLabel: "kapalı",
         uhrLabel: "",
-        pauseLabel: "Öğle Molası",
         servicesTitle: "Muayene ve Test Hizmetlerimiz",
         srv1Head: "Otomobil, Motosiklet ve Römork (HU/AU)",
         srv1Desc: "Yasal olarak zorunlu genel araç ve egzoz muayenesi.",
@@ -841,9 +867,10 @@
         btnWaSub: "اطرح استفساراتك بسهولة عبر الدردشة",
         hoursTitle: "أوقات العمل والموقع",
         daysLabel: "الإثنين – الجمعة:",
-        fridayLabel: "الجمعة:",
+        fridayPauseLabel: "استراحة الغداء (الجمعة):",
+        saturdayLabel: "السبت:",
+        closedLabel: "مغلق",
         uhrLabel: "",
-        pauseLabel: "استراحة الغداء",
         servicesTitle: "خدمات الفحص الفني المعتمدة",
         srv1Head: "فحص السيارات والدراجات والمقطورات (HU/AU)",
         srv1Desc: "الفحص الفني الدوري الشامل واختبار انبعاثات العادم.",
@@ -879,7 +906,7 @@
       const data = translations[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (data[key]) {
+        if (data[key] !== undefined) {
           el.innerText = data[key];
         }
       });
